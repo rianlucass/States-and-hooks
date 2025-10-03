@@ -1,11 +1,19 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, Button, StyleSheet, Text, View } from 'react-native';
+import React, { useState, useEffect } from 'react';
 
 export default function App() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if(count === 5) {
+      console.log("Contador chegou a 5!");
+    }
+  }, [count]);
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <Text>{count}</Text>
+      <Button title='+' onPress={() => setCount(count + 1)} />
     </View>
   );
 }
